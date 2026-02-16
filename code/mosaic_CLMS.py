@@ -101,8 +101,7 @@ for f in os.listdir(input_folder):
         continue
 
     tif_path = os.path.join(input_folder, f)
-    corrected = fix_crs_to_3035(tif_path, input_folder)   # Fix if needed
-
+    corrected = fix_crs_to_3035(tif_path, input_folder)   
 
     if corrected and "_03035_" in os.path.basename(corrected):
         tif_list.append(corrected)

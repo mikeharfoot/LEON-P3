@@ -1,0 +1,36 @@
+id,crop_id,crop_borrelli,group_borrelli,crop_group_borrelli,c-factor,class_clms,crop_clms,class_ukceh,crop_ukceh,class_eucrops,crop_eucrops
+1,wheat_spring,Wheat,1.1,Cereal Grains,0.2,1110,Wheat,sw,Spring Wheat,211,Common wheat
+2,wheat_winter,Wheat,1.1,Cereal Grains,0.2,1110,Wheat,ww,Winter wheat,211,Common wheat
+3,barley,Barley,1.1,Cereal Grains,0.2,1120,Barley,,,213,Barley
+4,cereals_nes,"Cereals, nes",1.1,Cereal Grains,0.2,1150,Other Cereals,,,219,Other cereals
+5,barley_spring,Barley,1.1,Cereal Grains,0.2,,,sb,Spring barley,,
+6,barley_winter,Barley,1.1,Cereal Grains,0.2,,,wb,Winter barley,,
+7,oats,Oats,1.1,Cereal Grains,0.2,,,,,215,Oats
+8,oats_spring,Oats,1.1,Cereal Grains,0.2,,,so,Spring oats,,
+9,oats_winter,Oats,1.1,Cereal Grains,0.2,,,wo,Winter oats,,
+10,rye,Rye,1.1,Cereal Grains,0.2,,,,,214,Rye
+11,triticale,Triticale,1.1,Cereal Grains,0.2,,,,,218,Triticale
+12,maize,Maize,1.2,Cereal Grains,0.38,1130,Maize,ma,Maize,216,Maize
+13,rice,"Rice, paddy",1.3,Cereal Grains,0.15,1140,Rice,,,217,Rice
+14,drypulses,"Pulses, beans, peas",2.1,Legume Vegetables,0.32,1220,Dry Pulses,pe,Peas,240,Dry pulses
+15,soybeans,Soybeans,2.1,Legume Vegetables,0.32,1420,Soybeans,,,233,Soya
+16,drypulses_fb,"Pulses, beans, peas",2.1,Legume Vegetables,0.32,,,fb,Field beans,,
+17,drypulses_springfb,"Pulses, beans, peas",2.1,Legume Vegetables,0.32,,,fs,spring field beans,,
+18,drypulses_winterfb,"Pulses, beans, peas",2.1,Legume Vegetables,0.32,,,fw,winter field beans,,
+19,potatoes,Potatoes,3.1,Root & Tuber Vegetables,0.34,1310,Potatoes,po,Potatoes,221,Potatoes
+20,sugarbeet,Sugar beet,3.1,Root & Tuber Vegetables,0.34,1320,Sugar Beet,be,Beet (sugar beet / fodder beet),222,Sugar beet
+21,rootcrops_other,"Roots & tubers, nes",3.1,Root & Tuber Vegetables,0.34,,,,,223,Other root crops
+22,freshvegetables,"Vegetables fresh, nes",4.1,Fruiting Vegetables,0.25,1210,Fresh Vegetables,,,,
+23,fodder,Forage & silage,8.2,Forage/Fodder/Straw,0.1,,,,,250,Fodder crops
+24,grapes,Grapes,9.1,Grapes & Hops,0.35,2100,Grapes,,,,
+25,sunflower,Sunflower seed,10.1,Oilseed Group,0.25,1410,Sunflower,,,231,Sunflower
+26,rapeseed,Rapeseed,10.1,Oilseed Group,0.25,1430,Rapeseed,or,Oilseed rape,232,Rape and turnip rape
+27,oilseeds_nes,"Oilseeds, nes",10.1,Oilseed Group,0.25,,,,,230,Other non-permanent industrial crops
+28,flaxcottonhemp,"Flax fibre, hemp, jute",11,Fibre Crops,0.28,1440,Flax cotton and hemp,,,,
+29,olives,Olives,14,Trees/Fruit Tree,0.15,2200,Olives,,,,
+30,fruits,"Fruit fresh, stone, pome",14,Trees/Fruit Tree,0.15,2310,Fruits,,,,
+31,nuts,"Nuts, almonds, walnuts",14,Trees/Fruit Tree,0.15,2320,Nuts,,,,
+32,undecided_arable,,,,,,Undecided arable crop,,,,
+33,undecided_permanent,,,,,,Undecided permanent crop,,,,
+34,other,,,,,,,ot,Other crops,,
+35,grass,,,,,,,gr,Grass,,
