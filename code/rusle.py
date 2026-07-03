@@ -298,20 +298,26 @@ def main():
     
     
     # Read soil properties
-    olm_dir = os.path.join(base_data, 'OpenLandMap')
-    
-    clay_path = os.path.join(olm_dir, 
-        'clay.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250523',
-        'mosaic.tif')
-    soc_path = os.path.join(olm_dir,
-        'oc_iso.10694.1995.wpml_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250204',
-        'oc_iso.10694.1995.wpml_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250204.tif')
-    sand_path = os.path.join(olm_dir,
-        'sand.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250523',
-        'mosaic.tif')
-    silt_path = os.path.join(olm_dir,
-        'silt.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250523',
-        'mosaic.tif')
+    if LEON_CONTEXT == 'brazil':
+        from openlandmap_stac import get_cog_url
+        clay_path = get_cog_url('clay')
+        soc_path  = get_cog_url('soc')
+        sand_path = get_cog_url('sand')
+        silt_path = get_cog_url('silt')
+    else:
+        olm_dir = os.path.join(base_data, 'OpenLandMap')
+        clay_path = os.path.join(olm_dir,
+            'clay.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250523',
+            'mosaic.tif')
+        soc_path = os.path.join(olm_dir,
+            'oc_iso.10694.1995.wpml_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250204',
+            'oc_iso.10694.1995.wpml_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250204.tif')
+        sand_path = os.path.join(olm_dir,
+            'sand.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250523',
+            'mosaic.tif')
+        silt_path = os.path.join(olm_dir,
+            'silt.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250523',
+            'mosaic.tif')
     
     silt, silt_transform, _ = read_raster_window(silt_path, BBOX, epsg=4326)
     sand, sand_transform, _ = read_raster_window(sand_path, BBOX, epsg=4326)
@@ -377,10 +383,14 @@ def main():
     # ------------------------------------------------------------------------
     
     
-    olm_dir = os.path.join(base_data, 'OpenLandMap')
-    ls_path = os.path.join(olm_dir,
-        'ls.factor_edtm_m_60m_s_20000101_20221231_go_epsg.4326_v20241230',
-        'mosaic.tif')
+    if LEON_CONTEXT == 'brazil':
+        from openlandmap_stac import get_cog_url
+        ls_path = get_cog_url('ls')
+    else:
+        olm_dir = os.path.join(base_data, 'OpenLandMap')
+        ls_path = os.path.join(olm_dir,
+            'ls.factor_edtm_m_60m_s_20000101_20221231_go_epsg.4326_v20241230',
+            'mosaic.tif')
     
     LS, LS_transform, _ = read_raster_window(ls_path, BBOX, epsg=4326)
     
