@@ -19,9 +19,13 @@ base_dir = pyprojroot.find_root(pyprojroot.has_dir(".git"))
 utils_path = os.path.join(base_dir,'utils')
 sys.path.append(utils_path)
 
-import loadpaths
-globals().update(loadpaths.loadpaths()) # paths
-globals().update(loadpaths.loadvalues()) # values
+LEON_CONTEXT = os.environ.get('LEON_CONTEXT', 'europe')
+if LEON_CONTEXT == 'brazil':
+    import config_brazil as _cfg
+else:
+    import loadpaths as _cfg
+globals().update(_cfg.loadpaths())   # paths
+globals().update(_cfg.loadvalues())  # values
 
 import numpy as np
 import pandas as pd
@@ -384,18 +388,25 @@ def main():
     # ------------------------------------------------------------------------
     
     
-    # Convert BBOX to EPSG:3035
-    BBOX_3035 = bbox_4326_to_3035(BBOX)
-    
-    
-    crop_cover_path = os.path.join(wip_folder, "cropcover_2023.tif")
-    crop_cover, crop_transform, crop_profile = read_raster_window(
-        crop_cover_path, BBOX_3035, epsg=3035
-    )
-    
-    # Load crop classification
-    crop_class_path = os.path.join(data_folder, 'Crop_classification_merged.csv')
+    if LEON_CONTEXT == 'brazil':
+        # MapBiomas Collection 9 — exported from GEE in EPSG:4326
+        crop_cover_path = os.path.join(wip_folder, "mapbiomas_goias_2023.tif")
+        crop_cover, crop_transform, crop_profile = read_raster_window(
+            crop_cover_path, BBOX, epsg=4326
+        )
+        crop_class_path = os.path.join(data_folder, 'mapbiomas_c_factor_lookup_L4.csv')
+    else:
+        # European CLMS — EPSG:3035 (requires CRS conversion)
+        BBOX_3035 = bbox_4326_to_3035(BBOX)
+        crop_cover_path = os.path.join(wip_folder, "cropcover_2023.tif")
+        crop_cover, crop_transform, crop_profile = read_raster_window(
+            crop_cover_path, BBOX_3035, epsg=3035
+        )
+        crop_class_path = os.path.join(data_folder, 'Crop_classification_merged.csv')
+
+    # Load crop classification (normalise column names for cross-context compatibility)
     crop_class = pd.read_csv(crop_class_path)
+    crop_class.columns = crop_class.columns.str.lower()
     
     # Map crop IDs to C-factor
     C = map_crop_to_cfactor(crop_cover, crop_class)

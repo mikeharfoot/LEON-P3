@@ -1,0 +1,10 @@
+id,crop_name_en,crop_name_pt,crop_description,c-factor,c_factor_min,c_factor_max,source
+48,Other Perennial Crops,,mostly cashew areas on the northeast coast and oil palm in the northeast region of Para state,0.11,,,https://doi.org/10.3390/land8010012
+46,Coffee,Cafe,,0.11,,,https://onlinelibrary.wiley.com/doi/10.1002/esp.3738
+47,Citrus,Citrus,,0.15,,,From Borelli
+35,Palm oil,,,0.30,,,https://doi.org/10.3390/geosciences15010015
+40,Rice,Arroz,,0.07,,,https://journalijdr.com/soil-loss-estimate-cubatao-do-norte-river-hydrographic-basin-northeast-santa-catarina-brazil
+39,Soybean,Soja,,0.08,,,https://onlinelibrary.wiley.com/doi/10.1002/esp.3738
+20,Sugar cane,,,0.10,0.05,0.30,https://doi.org/10.1590/1678-992X-2020-0234
+62,Cotton,,,0.28,,,From Borelli
+41,Other temporary crops,,,0.08,,,https://doi.org/10.3390/land8010012
