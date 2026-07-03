@@ -13,6 +13,7 @@ dependencies:
   - pyproj
   - geopandas
   - shapely
+  - fiona
   # Parallel processing (reclassify_raster.py)
   - dask
   - distributed
