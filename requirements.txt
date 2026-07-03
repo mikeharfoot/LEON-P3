@@ -1,0 +1,15 @@
+# Pilot 3 — RUSLE pipeline dependencies
+# Prefer the conda environment (environment.yml) for GDAL/rasterio on Linux/WSL.
+# Use this file only if installing into an environment where GDAL is already
+# available system-wide (e.g. via apt: libgdal-dev).
+
+numpy
+pandas
+geopandas
+rasterio
+pyproj
+shapely
+GDAL
+dask[distributed]
+earthengine-api
+pyprojroot

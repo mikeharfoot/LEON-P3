@@ -1,0 +1,23 @@
+name: leon-p3
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  # Core scientific stack
+  - numpy
+  - pandas
+  # Geospatial (install via conda-forge to get compiled GDAL/PROJ binaries)
+  - gdal
+  - rasterio
+  - pyproj
+  - geopandas
+  - shapely
+  # Parallel processing (reclassify_raster.py)
+  - dask
+  - distributed
+  # pip-only packages
+  - pip
+  - pip:
+      - earthengine-api   # export_mapbiomas_gee.py
+      - pyprojroot        # project root detection in all scripts
