@@ -3,7 +3,7 @@ Brazil/Goiás context configuration for the RUSLE pipeline.
 
 Usage:
     Set LEON_CONTEXT=brazil and LEON_P3_BRAZIL_DATA before running rusle.py:
-        LEON_CONTEXT=brazil LEON_P3_BRAZIL_DATA=/path/to/data python code/rusle.py
+        LEON_CONTEXT=brazil BASE_DIR=/path/to/data python code/rusle.py
 
 Directory layout expected:
     <base>/
