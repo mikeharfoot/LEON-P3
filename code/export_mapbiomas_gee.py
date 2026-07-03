@@ -60,9 +60,11 @@ def main():
                         help='Google Drive folder for export (default: LEON_P3_Brazil)')
     parser.add_argument('--scale', type=int, default=30,
                         help='Export resolution in metres (default: 30)')
+    parser.add_argument('--project', type=str, default=None,
+                        help='Google Cloud project ID with Earth Engine API enabled')
     args = parser.parse_args()
 
-    ee.Initialize()
+    ee.Initialize(project=args.project)
 
     bbox = TEST_BBOX if args.test_region else GOIAS_BBOX
     lon_min, lat_min, lon_max, lat_max = bbox
