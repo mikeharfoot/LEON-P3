@@ -2,8 +2,8 @@
 Brazil/Goiás context configuration for the RUSLE pipeline.
 
 Usage:
-    Set LEON_CONTEXT=brazil before running rusle.py.
-    Edit the paths in loadpaths() to match your local data layout.
+    Set LEON_CONTEXT=brazil and LEON_P3_BRAZIL_DATA before running rusle.py:
+        LEON_CONTEXT=brazil LEON_P3_BRAZIL_DATA=/path/to/data python code/rusle.py
 
 Directory layout expected:
     <base>/
@@ -17,17 +17,12 @@ Directory layout expected:
 import os
 
 
-def loadpaths():
+def loadpaths(base):
     """Return path variables for the Brazil/Goiás context.
 
-    Edit BASE to point to your local data root, or override each path
-    individually. BASE may also be set via the environment variable
-    LEON_P3_BRAZIL_DATA.
+    Args:
+        base: Root directory containing data/, wip/, and base_data/ subdirectories.
     """
-    base = os.environ.get(
-        'LEON_P3_BRAZIL_DATA',
-        os.path.expanduser('~/LEON/P3_Brazil')
-    )
     return {
         'data_folder': os.path.join(base, 'data'),
         'wip_folder':  os.path.join(base, 'wip'),
