@@ -24,6 +24,10 @@ if LEON_CONTEXT == 'brazil':
     import config_brazil as _cfg
     _base = os.environ.get('BASE_DIR', os.path.expanduser('~/LEON/P3_Brazil'))
     globals().update(_cfg.loadpaths(_base))
+elif LEON_CONTEXT == 'us':
+    import config_us as _cfg
+    _base = os.environ.get('BASE_DIR', os.path.expanduser('~/LEON/P3_US'))
+    globals().update(_cfg.loadpaths(_base))
 else:
     import loadpaths as _cfg
     globals().update(_cfg.loadpaths())
@@ -299,7 +303,7 @@ def main():
     
     
     # Read soil properties
-    if LEON_CONTEXT == 'brazil':
+    if LEON_CONTEXT in ('brazil', 'us'):
         from openlandmap_stac import get_cog_url
         clay_path = get_cog_url('clay')
         soc_path  = get_cog_url('soc')
@@ -384,7 +388,7 @@ def main():
     # ------------------------------------------------------------------------
     
     
-    if LEON_CONTEXT == 'brazil':
+    if LEON_CONTEXT in ('brazil', 'us'):
         from openlandmap_stac import get_cog_url
         ls_path = get_cog_url('ls')
     else:
@@ -408,6 +412,13 @@ def main():
             crop_cover_path, BBOX, epsg=4326
         )
         crop_class_path = os.path.join(data_folder, 'mapbiomas_c_factor_lookup_L4.csv')
+    elif LEON_CONTEXT == 'us':
+        # USDA CDL — exported from GEE in EPSG:4326
+        crop_cover_path = os.path.join(wip_folder, "cdl_us_2023.tif")
+        crop_cover, crop_transform, crop_profile = read_raster_window(
+            crop_cover_path, BBOX, epsg=4326
+        )
+        crop_class_path = os.path.join(data_folder, 'cdl_c_factor_lookup.csv')
     else:
         # European CLMS — EPSG:3035 (requires CRS conversion)
         BBOX_3035 = bbox_4326_to_3035(BBOX)

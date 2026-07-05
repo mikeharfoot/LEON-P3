@@ -1,0 +1,30 @@
+id,crop_name,c-factor,c_factor_min,c_factor_max,source,notes
+1,Corn,0.38,0.20,0.55,Renard et al. (1997) USDA-ARS AH-703,Conventional till; no-till (widely adopted in Corn Belt) reduces C to ~0.15-0.20; 0.38 represents mean over full rotation including post-harvest residue period
+2,Cotton,0.40,0.30,0.55,Wischmeier & Smith (1978) USDA-ARS AH-537,Row crop with early-season bare soil; among highest C values for cultivated crops; mechanical harvest leaves limited residue
+3,Rice,0.10,0.05,0.20,Wischmeier & Smith (1978) USDA-ARS AH-537,Flooded paddy typical of US production (California Sacramento Valley; Gulf Coast); saturated surface suppresses rill and interrill erosion
+4,Sorghum,0.28,0.15,0.40,Renard et al. (1997) USDA-ARS AH-703,Grain sorghum; better early-season canopy than corn but similar row spacing; residue management important
+5,Soybeans,0.32,0.20,0.45,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,High C reflects poor early-season canopy coverage; no-till soybeans (common in corn-soy rotations) substantially lower; VERIFY against local management system
+21,Barley,0.20,0.10,0.30,Renard et al. (1997) USDA-ARS AH-703,Spring-planted small grain; residue retained after harvest reduces erosion risk in following season
+22,Durum Wheat,0.20,0.10,0.30,Renard et al. (1997) USDA-ARS AH-703,Great Plains spring-planted; similar to other spring small grains
+23,Spring Wheat,0.20,0.10,0.30,Renard et al. (1997) USDA-ARS AH-703,Northern Plains and Pacific Northwest
+24,Winter Wheat,0.15,0.08,0.25,Renard et al. (1997) USDA-ARS AH-703,Autumn-sown; winter cover provides protection during high-erosivity autumn/winter rainfall events; lower C than spring-planted grains
+25,Other Small Grains,0.20,0.10,0.30,Renard et al. (1997) USDA-ARS AH-703,Catch-all for triticale and other minor small grains; use spring wheat value as central estimate
+27,Rye,0.15,0.05,0.25,Renard et al. (1997) USDA-ARS AH-703,Often grown as cover crop; dense autumn/winter ground cover gives low C; grain rye C approaches winter wheat
+28,Oats,0.20,0.10,0.30,Renard et al. (1997) USDA-ARS AH-703,Spring-planted; similar to barley
+31,Canola,0.25,0.15,0.35,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,Northern Plains and Pacific Northwest; relatively slow canopy development increases erosion risk early in season
+36,Alfalfa,0.02,0.005,0.05,Renard et al. (1997) USDA-ARS AH-703,Perennial; dense and continuous sward; among lowest C values for any agricultural land use; cutting cycle temporarily raises C
+37,Other Hay/Non Alfalfa,0.05,0.02,0.10,Renard et al. (1997) USDA-ARS AH-703,Perennial grass hay; C depends on cutting frequency and regrowth period; grazed variants approach upper bound
+41,Sugarbeets,0.20,0.10,0.35,Wischmeier & Smith (1978) USDA-ARS AH-537,Root crop; harvest involves substantial soil disturbance; bare soil between rows in early season
+42,Dry Beans,0.30,0.20,0.45,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,Row crop; limited canopy cover through most of growing season
+43,Potatoes,0.30,0.20,0.45,Wischmeier & Smith (1978) USDA-ARS AH-537,Hilling and harvest operations increase erosion risk; Pacific Northwest and Northeast
+45,Sugarcane,0.10,0.05,0.30,Renard et al. (1997) USDA-ARS AH-703,Louisiana and Florida; green cane (trash retained) gives lower bound; burned harvest (still practised in Florida) approaches upper bound
+61,Fallow/Idle Cropland,0.45,0.30,0.60,Renard et al. (1997) USDA-ARS AH-703,Tilled bare fallow; highest agricultural C value; no crop cover or residue; VERIFY: CDL class 61 includes both bare-tilled and cover-cropped fallow — cover-cropped fallow C approaches 0.10-0.15
+62,Pasture/Grass,0.05,0.01,0.15,Renard et al. (1997) USDA-ARS AH-703,Improved pasture under moderate stocking; C varies substantially with ground cover — overgrazed/degraded pasture reaches upper bound
+66,Cherries,0.10,0.05,0.25,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,Pacific Northwest and Great Lakes; orchard floor management (grass cover vs bare cultivation) is the dominant control on actual erosion
+68,Apples,0.10,0.05,0.25,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,Washington/Pacific Northwest and Northeast; as for cherries: floor management critical
+69,Grapes,0.20,0.10,0.40,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,California Central Valley and Pacific Northwest; inter-row bare cultivation reaches upper bound; grass-covered inter-rows approach lower bound
+72,Citrus,0.15,0.08,0.25,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,Florida and California; consistent with Brazil citrus value; inter-row management controls actual C
+176,Grassland/Pasture,0.05,0.01,0.15,Renard et al. (1997) USDA-ARS AH-703,Same as class 62; CDL separates upland (176) from lowland (62) pasture but C-factor range is equivalent
+204,Pistachios,0.10,0.05,0.20,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,California Central Valley; mature orchards with floor cover approach lower bound; VERIFY: limited peer-reviewed RUSLE data for pistachio specifically
+241,Dbl Crop Corn/Soybeans,0.35,0.20,0.50,Renard et al. (1997) USDA-ARS AH-703,Midwest double crop; between-season bare period raises mean annual C above single-crop values; estimate — limited specific literature
+254,Dbl Crop WinWht/Soybeans,0.20,0.10,0.35,Renard et al. (1997) USDA-ARS AH-703,Southeast double crop; winter wheat cover substantially reduces summer fallow erosion; estimate — limited specific literature
