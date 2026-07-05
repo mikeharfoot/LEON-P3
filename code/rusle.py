@@ -184,6 +184,7 @@ def calculate_k_factor(silt, sand, clay, soc, s_code=2, p_code=4):
     """
     # Calculate M parameter
     M = (silt + sand) * (100 - clay) / 100
+    M = np.where(M < 0, np.nan, M)  # nodata pixels can produce negative M; exclude them
     
     # Convert SOC from g/kg to %
     soc_perc = soc / 10
