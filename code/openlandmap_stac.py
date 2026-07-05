@@ -1,45 +1,56 @@
 """
-OpenLandMap STAC utilities for the RUSLE pipeline.
+OpenLandMap COG URL registry for the RUSLE pipeline.
 
-Queries the OpenLandMap STAC catalog and returns COG URLs for each
-required layer. rasterio can open these URLs directly and perform
-windowed reads via HTTP range requests, so only the data covering
-the bounding box is transferred — no full global download needed.
+Returns direct URLs to Cloud Optimized GeoTIFFs hosted on OpenGeoHub S3.
+rasterio opens these URLs and issues HTTP range requests so only the data
+covering the bounding box is transferred — no full global download needed.
 
-The layer IDs below match the item IDs in the STAC catalog and the
-directory names used in the local OpenLandMap file convention.
+URLs were resolved from the OpenLandMap STAC catalog at:
+  https://s3.eu-central-1.wasabisys.com/stac/openlandmap/catalog.json
+Each URL points to the mean (m) layer at the resolution and depth used
+by the European RUSLE run, ensuring cross-context consistency.
+
+To update a URL: browse the catalog, navigate to the relevant collection
+and item, and replace the href for the matching asset key below.
 """
 
-import logging
-import pystac_client
-
-logger = logging.getLogger(__name__)
-
-STAC_URL = "https://stac.openlandmap.org"
-
-LAYER_IDS = {
-    'clay': 'clay.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250523',
-    'soc':  'oc_iso.10694.1995.wpml_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250204',
-    'sand': 'sand.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250523',
-    'silt': 'silt.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_20200101_20221231_g_epsg.4326_v20250523',
-    'ls':   'ls.factor_edtm_m_60m_s_20000101_20221231_go_epsg.4326_v20241230',
+# Direct COG URLs keyed by the variable name used in rusle.py.
+# Resolution and depth match the local file convention:
+#   soil texture / SOC  → 120 m, 0–30 cm, mean
+#   LS factor           → 60 m
+COG_URLS = {
+    'clay': (
+        'https://s3.opengeohub.org/global-soil/global_soil_props_v20250523/'
+        'clay.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_'
+        '20200101_20221231_g_epsg.4326_v20250523.tif'
+    ),
+    'soc': (
+        'https://s3.opengeohub.org/global-soil/global_soil_props_v20250204_mosaics/'
+        'oc_iso.10694.1995.wpml_m_120m_b0cm..30cm_'
+        '20200101_20221231_g_epsg.4326_v20250204.tif'
+    ),
+    'sand': (
+        'https://s3.opengeohub.org/global-soil/global_soil_props_v20250523/'
+        'sand.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_'
+        '20200101_20221231_g_epsg.4326_v20250523.tif'
+    ),
+    'silt': (
+        'https://s3.opengeohub.org/global-soil/global_soil_props_v20250523/'
+        'silt.tot_iso.11277.2020.wpct_m_120m_b0cm..30cm_'
+        '20200101_20221231_g_epsg.4326_v20250523.tif'
+    ),
+    'ls': (
+        'https://s3.opengeohub.org/global/dtm/v3/'
+        'ls.factor_edtm_m_60m_s_20000101_20221231_go_epsg.4326_v20241230.tif'
+    ),
 }
-
-_catalog = None
-
-
-def _get_catalog():
-    global _catalog
-    if _catalog is None:
-        _catalog = pystac_client.Client.open(STAC_URL)
-    return _catalog
 
 
 def get_cog_url(layer_key):
-    """Return the COG asset URL for an OpenLandMap layer.
+    """Return the COG URL for an OpenLandMap layer.
 
     The URL can be passed directly to rasterio.open() for windowed
-    reading; rasterio handles HTTP range requests transparently.
+    reading via HTTP range requests.
 
     Args:
         layer_key: One of 'clay', 'soc', 'sand', 'silt', 'ls'
@@ -47,37 +58,8 @@ def get_cog_url(layer_key):
     Returns:
         str: HTTPS URL to the COG asset
     """
-    if layer_key not in LAYER_IDS:
+    if layer_key not in COG_URLS:
         raise KeyError(
-            f"Unknown layer '{layer_key}'. Available keys: {list(LAYER_IDS)}"
+            f"Unknown layer '{layer_key}'. Available keys: {list(COG_URLS)}"
         )
-
-    layer_id = LAYER_IDS[layer_key]
-    catalog = _get_catalog()
-
-    results = catalog.search(ids=[layer_id])
-    items = list(results.items())
-
-    if not items:
-        raise ValueError(
-            f"Layer '{layer_id}' not found in the OpenLandMap STAC catalog at "
-            f"{STAC_URL}. Browse {STAC_URL}/collections to find the current item "
-            f"ID and update LAYER_IDS in this file."
-        )
-
-    item = items[0]
-
-    # Try asset keys in order of likelihood; fall back to the first available asset
-    for key in ('data', 'cog', layer_key, 'image'):
-        if key in item.assets:
-            url = item.assets[key].href
-            logger.info(f"OpenLandMap STAC | {layer_key} → {url}")
-            return url
-
-    first_key = next(iter(item.assets))
-    url = item.assets[first_key].href
-    logger.warning(
-        f"OpenLandMap STAC | {layer_key}: no standard asset key found, "
-        f"using '{first_key}' → {url}"
-    )
-    return url
+    return COG_URLS[layer_key]

@@ -23,4 +23,3 @@ dependencies:
   - pip:
       - earthengine-api   # export_mapbiomas_gee.py
       - pyprojroot        # project root detection in all scripts
-      - pystac-client     # openlandmap_stac.py — STAC catalog queries
