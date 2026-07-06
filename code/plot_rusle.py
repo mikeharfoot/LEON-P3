@@ -45,7 +45,7 @@ args = parser.parse_args()
 if bool(args.state_name) != bool(args.gadm_path):
     sys.exit("--state-name and --gadm-path must be given together.")
 
-base = os.environ.get('BASE_DIR', os.path.expanduser('~/LEON/P3_Brazil'))
+base = os.path.expanduser(os.environ.get('BASE_DIR', '~/LEON/P3_Brazil'))
 tile_dir = os.path.join(base, 'wip', f'RUSLE_{args.year}')
 
 # ── Find tiles ───────────────────────────────────────────────────────────────

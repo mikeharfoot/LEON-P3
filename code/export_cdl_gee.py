@@ -56,6 +56,7 @@ TEST_HALF_WIDTH_DEG = 0.25
 
 def get_full_bbox(grid_path):
     """Return (lon_min, lat_min, lon_max, lat_max) covering all tiles in grid_path."""
+    grid_path = os.path.expanduser(grid_path)
     if not os.path.exists(grid_path):
         sys.exit(f"Grid file not found: {grid_path}\n"
                   f"Generate it first with code/setup_state_grid.py.")

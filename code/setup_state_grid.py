@@ -44,6 +44,7 @@ _FALLBACK_BBOXES = {
 def get_state_bbox(state_name, gadm_path=None):
     """Return (lon_min, lat_min, lon_max, lat_max) for the requested state."""
     if gadm_path:
+        gadm_path = os.path.expanduser(gadm_path)
         if not os.path.exists(gadm_path):
             sys.exit(f"GADM file not found: {gadm_path}")
         gdf = gpd.read_file(gadm_path)
@@ -99,6 +100,7 @@ def main():
     parser.add_argument('--output', type=str, required=True,
                         help='Output path for slurm_arrays.shp')
     args = parser.parse_args()
+    args.output = os.path.expanduser(args.output)
 
     bbox = get_state_bbox(args.state_name, args.gadm_path)
     lon_min, lat_min, lon_max, lat_max = bbox

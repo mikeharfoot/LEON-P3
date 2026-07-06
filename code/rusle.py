@@ -22,11 +22,11 @@ sys.path.append(utils_path)
 LEON_CONTEXT = os.environ.get('LEON_CONTEXT', 'europe')
 if LEON_CONTEXT == 'brazil':
     import config_brazil as _cfg
-    _base = os.environ.get('BASE_DIR', os.path.expanduser('~/LEON/P3_Brazil'))
+    _base = os.path.expanduser(os.environ.get('BASE_DIR', '~/LEON/P3_Brazil'))
     globals().update(_cfg.loadpaths(_base))
 elif LEON_CONTEXT == 'us':
     import config_us as _cfg
-    _base = os.environ.get('BASE_DIR', os.path.expanduser('~/LEON/P3_US'))
+    _base = os.path.expanduser(os.environ.get('BASE_DIR', '~/LEON/P3_US'))
     globals().update(_cfg.loadpaths(_base))
 else:
     import loadpaths as _cfg
