@@ -34,7 +34,7 @@ def loadvalues():
     """Return value variables for the Brazil/Goiás context.
 
     GOIAS_BBOX: (lon_min, lat_min, lon_max, lat_max) in EPSG:4326.
-    Derived from GADM 4.1 Brazil state boundaries (setup_brazil_grid.py).
+    Derived from GADM 4.1 Brazil state boundaries (setup_state_grid.py).
     YEAR: MapBiomas collection year used for C-factor raster.
     """
     return {

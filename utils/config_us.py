@@ -34,8 +34,7 @@ def loadvalues():
 
     YEAR: CDL collection year used for C-factor raster.
     No BBOX here — the AOI is defined by slurm_arrays.shp, generated
-    by setup_brazil_grid.py (works for any GADM region; pass the
-    relevant US state shapefile via --gadm-path).
+    by setup_state_grid.py --state-name <state> --gadm-path <US GADM shapefile>.
     """
     return {
         'YEAR': 2023,
