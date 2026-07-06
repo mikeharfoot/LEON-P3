@@ -5,6 +5,11 @@ Visualise RUSLE output tiles as a single mosaicked map.
 Usage:
     BASE_DIR="./" python code/plot_rusle.py
     BASE_DIR="./" python code/plot_rusle.py --year 2023 --out figures/rusle_goias_2023.png
+
+    # Overlay the state/province outline (requires a GADM level-1 shapefile)
+    BASE_DIR="./" python code/plot_rusle.py --year 2023 \\
+        --state-name "Goiás" --gadm-path /path/to/gadm41_BRA_1.shp \\
+        --out figures/rusle_goias_2023.png
 """
 
 import argparse
@@ -13,9 +18,11 @@ import sys
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
+import geopandas as gpd
 import rasterio
 from rasterio.enums import Resampling
 from rasterio.merge import merge
+from rasterio.transform import array_bounds
 
 # ── CLI ─────────────────────────────────────────────────────────────────────
 
@@ -27,7 +34,16 @@ parser.add_argument('--out', type=str, default=None,
 parser.add_argument('--max-dim', type=int, default=2000,
                     help='Max mosaic dimension in pixels; tiles are decimated '
                          'to this during merge to bound memory use (default: 2000)')
+parser.add_argument('--state-name', type=str, default=None,
+                    help='State/province name for the plot title and boundary '
+                         'overlay (e.g. "Goiás", "Iowa") — used with --gadm-path')
+parser.add_argument('--gadm-path', type=str, default=None,
+                    help='Path to a GADM level-1 shapefile; if given together '
+                         'with --state-name, overlays that state\'s outline')
 args = parser.parse_args()
+
+if bool(args.state_name) != bool(args.gadm_path):
+    sys.exit("--state-name and --gadm-path must be given together.")
 
 base = os.environ.get('BASE_DIR', os.path.expanduser('~/LEON/P3_Brazil'))
 tile_dir = os.path.join(base, 'wip', f'RUSLE_{args.year}')
@@ -78,6 +94,9 @@ data[data == -9999] = np.nan
 np.clip(data, 0, None, out=data, where=~np.isnan(data))
 log_data = np.log1p(data, out=data)
 
+# Geographic extent (lon/lat) so the state outline below lines up with pixels
+left, bottom, right, top = array_bounds(*log_data.shape, transform)
+
 fig, ax = plt.subplots(figsize=(10, 10))
 
 im = ax.imshow(
@@ -86,7 +105,22 @@ im = ax.imshow(
     interpolation='nearest',
     vmin=np.nanpercentile(log_data, 2),
     vmax=np.nanpercentile(log_data, 98),
+    extent=(left, right, bottom, top),
 )
+
+if args.state_name:
+    gadm = gpd.read_file(args.gadm_path)
+    name_col = next((c for c in ['NAME_1', 'name_1', 'NAME1'] if c in gadm.columns), None)
+    if name_col is None:
+        sys.exit("Cannot find state-name column in GADM file.")
+    state = gadm[gadm[name_col] == args.state_name]
+    if len(state) == 0:
+        sys.exit(f"{args.state_name!r} not found in GADM file — check {name_col} values.")
+    state.to_crs('EPSG:4326').boundary.plot(ax=ax, edgecolor='black', linewidth=1.2)
+    # boundary.plot() autoscales the axes to the state polygon; restore the
+    # mosaic's own extent so the image isn't cropped/rescaled around it.
+    ax.set_xlim(left, right)
+    ax.set_ylim(bottom, top)
 
 # Colorbar with original (un-logged) tick labels
 cbar = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02)
@@ -96,7 +130,8 @@ log_ticks = np.linspace(np.nanpercentile(log_data, 2),
 cbar.set_ticks(log_ticks)
 cbar.set_ticklabels([f'{np.expm1(v):.1f}' for v in log_ticks])
 
-ax.set_title(f'RUSLE soil loss — Goiás {args.year}', fontsize=14)
+region_label = f'{args.state_name} ' if args.state_name else ''
+ax.set_title(f'RUSLE soil loss — {region_label}{args.year}', fontsize=14)
 ax.axis('off')
 
 plt.tight_layout()
