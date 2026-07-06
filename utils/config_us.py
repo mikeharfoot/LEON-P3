@@ -37,5 +37,5 @@ def loadvalues():
     by setup_state_grid.py --state-name <state> --gadm-path <US GADM shapefile>.
     """
     return {
-        'YEAR': 2023,
+        'YEAR': int(os.environ.get('YEAR', 2023)),
     }

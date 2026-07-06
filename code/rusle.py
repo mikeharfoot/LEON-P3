@@ -256,9 +256,9 @@ def main():
     
     
     # Check if output already exists
-    output_dir = os.path.join(wip_folder, 'RUSLE_2023')
+    output_dir = os.path.join(wip_folder, f'RUSLE_{YEAR}')
     os.makedirs(output_dir, exist_ok=True)
-    output_path = os.path.join(output_dir, f"RUSLE_2023_tile_{TILE_ID}.tif")
+    output_path = os.path.join(output_dir, f"RUSLE_{YEAR}_tile_{TILE_ID}.tif")
     
     if os.path.exists(output_path):
         
@@ -361,7 +361,7 @@ def main():
     
     k_output_dir = os.path.join(wip_folder, 'K_factor')
     os.makedirs(k_output_dir, exist_ok=True)
-    k_output_path = os.path.join(k_output_dir, f'K_2023_tile_{TILE_ID}.tif')
+    k_output_path = os.path.join(k_output_dir, f'K_{YEAR}_tile_{TILE_ID}.tif')
     
     k_profile = {
         'driver': 'GTiff',

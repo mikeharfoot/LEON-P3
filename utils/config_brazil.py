@@ -39,5 +39,5 @@ def loadvalues():
     """
     return {
         'GOIAS_BBOX': (-53.25, -19.48, -45.90, -12.40),
-        'YEAR': 2023,
+        'YEAR': int(os.environ.get('YEAR', 2023)),
     }
