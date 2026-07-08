@@ -19,12 +19,10 @@ id,crop_name,c-factor,c_factor_min,c_factor_max,source,notes
 43,Potatoes,0.30,0.20,0.45,Wischmeier & Smith (1978) USDA-ARS AH-537,Hilling and harvest operations increase erosion risk; Pacific Northwest and Northeast
 45,Sugarcane,0.10,0.05,0.30,Renard et al. (1997) USDA-ARS AH-703,Louisiana and Florida; green cane (trash retained) gives lower bound; burned harvest (still practised in Florida) approaches upper bound
 61,Fallow/Idle Cropland,0.45,0.30,0.60,Renard et al. (1997) USDA-ARS AH-703,Tilled bare fallow; highest agricultural C value; no crop cover or residue; VERIFY: CDL class 61 includes both bare-tilled and cover-cropped fallow — cover-cropped fallow C approaches 0.10-0.15
-62,Pasture/Grass,0.05,0.01,0.15,Renard et al. (1997) USDA-ARS AH-703,Improved pasture under moderate stocking; C varies substantially with ground cover — overgrazed/degraded pasture reaches upper bound
 66,Cherries,0.10,0.05,0.25,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,Pacific Northwest and Great Lakes; orchard floor management (grass cover vs bare cultivation) is the dominant control on actual erosion
 68,Apples,0.10,0.05,0.25,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,Washington/Pacific Northwest and Northeast; as for cherries: floor management critical
 69,Grapes,0.20,0.10,0.40,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,California Central Valley and Pacific Northwest; inter-row bare cultivation reaches upper bound; grass-covered inter-rows approach lower bound
 72,Citrus,0.15,0.08,0.25,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,Florida and California; consistent with Brazil citrus value; inter-row management controls actual C
-176,Grassland/Pasture,0.05,0.01,0.15,Renard et al. (1997) USDA-ARS AH-703,Same as class 62; CDL separates upland (176) from lowland (62) pasture but C-factor range is equivalent
 204,Pistachios,0.10,0.05,0.20,Borrelli et al. (2017) https://doi.org/10.1038/s41467-017-02142-7,California Central Valley; mature orchards with floor cover approach lower bound; VERIFY: limited peer-reviewed RUSLE data for pistachio specifically
 241,Dbl Crop Corn/Soybeans,0.35,0.20,0.50,Renard et al. (1997) USDA-ARS AH-703,Midwest double crop; between-season bare period raises mean annual C above single-crop values; estimate — limited specific literature
 254,Dbl Crop WinWht/Soybeans,0.20,0.10,0.35,Renard et al. (1997) USDA-ARS AH-703,Southeast double crop; winter wheat cover substantially reduces summer fallow erosion; estimate — limited specific literature
