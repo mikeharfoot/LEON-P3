@@ -398,8 +398,16 @@ def main():
             'mosaic.tif')
     
     LS, LS_transform, _ = read_raster_window(ls_path, BBOX, epsg=4326)
-    
-    
+
+    if LEON_CONTEXT in ('brazil', 'us'):
+        # The GEDTM30 LS-factor COGs are distributed as UInt16 with a x1000
+        # scale (true range 0-13; see openlandmap/GEDTM30 parametrization/
+        # scaling.csv: "ls.factor,Float32,0,13,1000,UInt16,0,13000,65535").
+        # Not applied to the European branch above pending verification of
+        # whether the local mosaic.tif was already built with this correction.
+        LS = LS / 1000.0
+
+
     # ------------------------------------------------------------------------
     # 5. READ C-FACTOR (Cover Management) and Create Reference
     # ------------------------------------------------------------------------
