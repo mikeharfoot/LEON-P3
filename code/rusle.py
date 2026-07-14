@@ -186,8 +186,13 @@ def calculate_k_factor(silt, sand, clay, soc, s_code=2, p_code=4):
     Returns:
         np.ndarray: K-factor values
     """
-    # Calculate M parameter
-    M = (silt + sand) * (100 - clay) / 100
+    # Calculate M parameter (Wischmeier & Smith 1978): M = (%silt + %very
+    # fine sand) x (100 - %clay). Very fine sand isn't available separately
+    # from OpenLandMap's total sand fraction, so approximate it as sand/3,
+    # the standard fallback when only bulk sand % is available. No division
+    # by 100 belongs here -- the "/100" that turns "100K" into K is applied
+    # once, below, on the full right-hand side.
+    M = (silt + sand / 3) * (100 - clay)
     M = np.where(M < 0, np.nan, M)  # nodata pixels can produce negative M; exclude them
     
     # Convert SOC from g/kg to %
