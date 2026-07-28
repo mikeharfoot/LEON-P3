@@ -92,6 +92,26 @@ data[data == -9999] = np.nan
 # RUSLE values span several orders of magnitude; log1p scale brings out detail
 # in low-erosion areas without clipping high-erosion hotspots.
 np.clip(data, 0, None, out=data, where=~np.isnan(data))
+
+# ── Soil-loss category stats (Mg ha⁻¹ yr⁻¹, on the pre-log data) ─────────────
+
+valid = ~np.isnan(data)
+n_valid = int(valid.sum())
+below = int(((data < 2) & valid).sum())
+mid = int(((data >= 2) & (data < 11) & valid).sum())
+above = int(((data >= 11) & valid).sum())
+
+stats_rows = [
+    ('< 2', below),
+    ('2 - 11', mid),
+    ('> 11', above),
+]
+print(f"\nSoil loss categories ({n_valid} valid pixels):")
+print(f"{'Range (Mg/ha/yr)':<18}{'Pixels':>10}{'% of area':>12}")
+for label, count in stats_rows:
+    pct = 100 * count / n_valid if n_valid else float('nan')
+    print(f"{label:<18}{count:>10}{pct:>11.1f}%")
+
 log_data = np.log1p(data, out=data)
 
 # Geographic extent (lon/lat) so the state outline below lines up with pixels
@@ -103,8 +123,8 @@ im = ax.imshow(
     log_data,
     cmap='YlOrRd',
     interpolation='nearest',
-    vmin=np.nanpercentile(log_data, 2),
-    vmax=np.nanpercentile(log_data, 98),
+    vmin=np.nanmin(log_data),
+    vmax=np.nanmax(log_data),
     extent=(left, right, bottom, top),
 )
 
@@ -125,8 +145,7 @@ if args.state_name:
 # Colorbar with original (un-logged) tick labels
 cbar = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02)
 cbar.set_label('Soil loss (Mg ha⁻¹ yr⁻¹)', fontsize=11)
-log_ticks = np.linspace(np.nanpercentile(log_data, 2),
-                        np.nanpercentile(log_data, 98), 6)
+log_ticks = np.linspace(np.nanmin(log_data), np.nanmax(log_data), 6)
 cbar.set_ticks(log_ticks)
 cbar.set_ticklabels([f'{np.expm1(v):.1f}' for v in log_ticks])
 
